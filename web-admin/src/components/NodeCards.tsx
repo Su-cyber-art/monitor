@@ -71,7 +71,7 @@ export function NodeCards({ nodes, actions, onCopy, searching }: {
             </div>
           )}
           <dl className="node-card-details">
-            <div><dt>本期流量</dt><dd className="tnum">{bytes(node.month_used)}<span> / {node.traffic_limit > 0 ? bytes(node.traffic_limit) : FOREVER}</span></dd></div>
+            <div><dt>本期流量</dt><dd className="tnum">{bytes(node.month_used, undefined, node.traffic_base)}<span> / {node.traffic_limit > 0 ? bytes(node.traffic_limit, undefined, node.traffic_base) : FOREVER}</span></dd></div>
             <div><dt>费用 / 到期</dt><dd>{node.price > 0 ? money(node.price, node.currency) : "免费"}<span> · {node.expires_at || FOREVER}</span></dd></div>
           </dl>
           <div className="node-card-footer">
